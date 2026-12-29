@@ -324,6 +324,12 @@
 
   <script>
     const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwaxBPfrr37l5idBLQHTUnE_gZ1QkjTUOvqTEqvHuylLpVVLXKfIMUU6gtIzUEqWGiYIQ/exec';
+    const LOCAL_DB_URL = './data-petugas.json';
+
+    const FALLBACK_DATA = {
+      petugas: [],
+      kegiatan: []
+    };
 
     let DB_PETUGAS = [];
     let rowsState = [];
@@ -373,6 +379,20 @@
       return /^https:\/\//i.test(s) ? escapeAttr(s) : '';
     }
 
+    function applyInitialData(data, labelPrefix) {
+      DB_PETUGAS = (data && Array.isArray(data.petugas)) ? data.petugas : [];
+      const kegiatan = (data && Array.isArray(data.kegiatan)) ? data.kegiatan : [];
+
+      document.getElementById('kegiatanList').innerHTML =
+        kegiatan.map(k => `<option value="${escapeAttr(k)}"></option>`).join('');
+      document.getElementById('petugasList').innerHTML =
+        DB_PETUGAS.map(p => `<option value="${escapeAttr(p.nama)}"></option>`).join('');
+
+      const prefix = labelPrefix ? `${labelPrefix} · ` : '';
+      document.getElementById('dbStatusText').textContent =
+        `${prefix}${DB_PETUGAS.length} petugas · ${kegiatan.length} kegiatan`;
+    }
+
     function initApp() {
       syncThemeIcon();
       rowsState = [createEmptyRow()];
@@ -381,25 +401,27 @@
 
       if (hasGasBridge()) {
         google.script.run
-          .withSuccessHandler(data => {
-            DB_PETUGAS = (data && data.petugas) || [];
-            const kegiatan = (data && data.kegiatan) || [];
-
-            document.getElementById('kegiatanList').innerHTML =
-              kegiatan.map(k => `<option value="${escapeAttr(k)}"></option>`).join('');
-            document.getElementById('petugasList').innerHTML =
-              DB_PETUGAS.map(p => `<option value="${escapeAttr(p.nama)}"></option>`).join('');
-
-            document.getElementById('dbStatusText').textContent =
-              `${DB_PETUGAS.length} petugas · ${kegiatan.length} kegiatan`;
-          })
+          .withSuccessHandler(data => applyInitialData(data))
           .withFailureHandler(() => {
             document.getElementById('dbStatusText').textContent = 'Gagal memuat DATABASE';
           })
           .getInitialData();
-      } else {
-        document.getElementById('dbStatusText').textContent = 'GitHub mode · gunakan tombol Buka Web App';
+        return;
       }
+
+      document.getElementById('dbStatusText').textContent = 'GitHub mode · memuat JSON lokal…';
+
+      fetch(LOCAL_DB_URL, { cache: 'no-store' })
+        .then(res => {
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return res.json();
+        })
+        .then(data => {
+          applyInitialData(data, 'GitHub JSON');
+        })
+        .catch(() => {
+          applyInitialData(FALLBACK_DATA, 'GitHub mode · buka Web App');
+        });
     }
 
     function addPetugasRow() {
