@@ -1,23 +1,17 @@
 {
-  "timeZone": "Asia/Jakarta",
-  "exceptionLogging": "STACKDRIVER",
-  "runtimeVersion": "V8",
-  "oauthScopes": [
-    "https://www.googleapis.com/auth/spreadsheets",
-    "https://www.googleapis.com/auth/drive",
-    "https://www.googleapis.com/auth/script.container.ui"
+  "petugas": [
+    {
+      "nama": "Contoh Petugas 1",
+      "nik": "-",
+      "nip": "-",
+      "golongan": "-",
+      "bank": "-",
+      "rekening": "-",
+      "jabatan": "Pelaksana"
+    }
   ],
-  "dependencies": {
-    "enabledAdvancedServices": [
-      {
-        "userSymbol": "Drive",
-        "version": "v3",
-        "serviceId": "drive"
-      }
-    ]
-  },
-  "webapp": {
-    "executeAs": "USER_DEPLOYING",
-    "access": "ANYONE_ANONYMOUS"
-  }
+  "kegiatan": [
+    "Posbindu PTM",
+    "Kunjungan Rumah"
+  ]
 }
