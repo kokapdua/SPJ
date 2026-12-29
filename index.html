@@ -98,11 +98,9 @@
 </head>
 <body class="min-h-screen bg-[#f2f2f7] text-[#1c1c1e] dark:bg-[#000000] dark:text-[#f5f5f7] pb-32 lg:pb-12 transition-colors duration-200">
 
-  <!-- Desktop macOS Window Wrapper -->
   <div class="mx-auto max-w-[1220px] lg:px-6 lg:py-6">
     <div class="macos-frame overflow-x-clip bg-[#f2f2f7]/90 dark:bg-[#0c0c0e]">
 
-      <!-- Top Bar: macOS Chrome on PC / iOS Frosted Nav on Mobile -->
       <header class="glass-surface sticky top-0 z-30 border-b border-black/10 dark:border-white/10 lg:rounded-t-[22px]">
         <div class="flex items-center justify-between px-4 py-3 lg:px-5">
           <div class="flex items-center gap-3 min-w-0">
@@ -138,27 +136,19 @@
           </div>
         </div>
 
-        <!-- iOS Large Title (Mobile only) -->
         <div class="px-4 pb-2.5 pt-0.5 lg:hidden">
           <p class="text-[26px] font-bold tracking-tight leading-tight">Generator SPJ</p>
           <p class="text-xs text-[#6e6e73] dark:text-[#98989d]">Surat Tugas, Ben. 26, Penerimaan &amp; BKU</p>
         </div>
       </header>
 
-      <!-- Main Body: Split macOS Layout on PC, Grouped iOS Cards on HP -->
       <div class="grid grid-cols-1 gap-4 p-4 lg:grid-cols-12 lg:gap-5 lg:p-5">
-
-        <!-- Left / Main Column: Kegiatan & Petugas -->
         <main class="space-y-4 lg:col-span-8">
-
-          <!-- Informasi Kegiatan -->
           <section class="ios-card p-4 lg:p-5">
             <div class="mb-3.5 flex items-center justify-between">
-              <div>
-                <h2 class="text-[13px] font-semibold uppercase tracking-wider text-[#6e6e73] dark:text-[#98989d]">
-                  Informasi Kegiatan
-                </h2>
-              </div>
+              <h2 class="text-[13px] font-semibold uppercase tracking-wider text-[#6e6e73] dark:text-[#98989d]">
+                Informasi Kegiatan
+              </h2>
               <span class="rounded-full bg-[#34c759]/15 px-2.5 py-0.5 text-[11px] font-semibold text-[#248a3d] dark:text-[#30d158]">
                 Auto-Sync
               </span>
@@ -184,36 +174,23 @@
                 <label for="nomorSurat" class="mb-1 block text-xs font-medium text-[#6e6e73] dark:text-[#98989d]">
                   Nomor Surat (E9)
                 </label>
-                <input
-                  id="nomorSurat"
-                  type="text"
-                  placeholder="Contoh: 094/123/..."
-                  class="apple-input"
-                />
+                <input id="nomorSurat" type="text" placeholder="Contoh: 094/123/..." class="apple-input" />
               </div>
 
               <div>
                 <label for="tanggalSpj" class="mb-1 block text-xs font-medium text-[#6e6e73] dark:text-[#98989d]">
                   Tanggal SPJ / Acuan
                 </label>
-                <input
-                  id="tanggalSpj"
-                  type="date"
-                  onchange="updateStats()"
-                  class="apple-input"
-                />
+                <input id="tanggalSpj" type="date" onchange="updateStats()" class="apple-input" />
               </div>
             </div>
           </section>
 
-          <!-- Daftar Petugas -->
           <section class="ios-card p-4 lg:p-5">
             <div class="mb-3.5 flex items-center justify-between">
-              <div>
-                <h2 class="text-[13px] font-semibold uppercase tracking-wider text-[#6e6e73] dark:text-[#98989d]">
-                  Petugas &amp; Tanggal
-                </h2>
-              </div>
+              <h2 class="text-[13px] font-semibold uppercase tracking-wider text-[#6e6e73] dark:text-[#98989d]">
+                Petugas &amp; Tanggal
+              </h2>
               <button
                 type="button"
                 onclick="addPetugasRow()"
@@ -226,7 +203,6 @@
             <datalist id="petugasList"></datalist>
             <div id="petugasContainer" class="space-y-3"></div>
 
-            <!-- Bar melayang tepat di bawah petugas terakhir -->
             <div id="afterLastPetugasBar" class="after-last-petugas-bar mt-3 flex justify-center">
               <button
                 type="button"
@@ -239,7 +215,6 @@
           </section>
         </main>
 
-        <!-- Right / Inspector Column (macOS Sidebar on PC) -->
         <aside class="space-y-4 lg:col-span-4 lg:sticky lg:top-[76px] lg:self-start">
           <section class="ios-card p-4 lg:p-5 space-y-4">
             <h2 class="text-[13px] font-semibold uppercase tracking-wider text-[#6e6e73] dark:text-[#98989d]">
@@ -272,7 +247,6 @@
               </div>
             </div>
 
-            <!-- Desktop Action Buttons -->
             <div class="hidden lg:flex flex-col gap-2 pt-1">
               <button
                 id="btnSubmitDesktop"
@@ -298,7 +272,6 @@
     </div>
   </div>
 
-  <!-- iOS Bottom Action Bar (Mobile only) -->
   <div
     class="glass-surface fixed inset-x-0 bottom-0 z-30 border-t border-black/10 px-4 pt-2.5 dark:border-white/10 lg:hidden"
     style="padding-bottom: calc(0.625rem + var(--safe-bottom));"
@@ -327,8 +300,18 @@
     const LOCAL_DB_URL = './data-petugas.json';
 
     const FALLBACK_DATA = {
-      petugas: [],
-      kegiatan: []
+      petugas: [
+        {
+          nama: 'Contoh Petugas 1',
+          nik: '-',
+          nip: '-',
+          golongan: '-',
+          bank: '-',
+          rekening: '-',
+          jabatan: 'Pelaksana'
+        }
+      ],
+      kegiatan: ['Posbindu PTM', 'Kunjungan Rumah']
     };
 
     let DB_PETUGAS = [];
@@ -417,10 +400,14 @@
           return res.json();
         })
         .then(data => {
-          applyInitialData(data, 'GitHub JSON');
+          if (data && (Array.isArray(data.petugas) || Array.isArray(data.kegiatan))) {
+            applyInitialData(data, 'GitHub JSON');
+          } else {
+            applyInitialData(FALLBACK_DATA, 'GitHub fallback');
+          }
         })
         .catch(() => {
-          applyInitialData(FALLBACK_DATA, 'GitHub mode · buka Web App');
+          applyInitialData(FALLBACK_DATA, 'GitHub fallback');
         });
     }
 
